@@ -14,7 +14,6 @@
     "@cucumber/html-formatter": "^25.0.1",
     "@cucumber/pretty-formatter": "^4.3.0",
     "@playwright/test": "^1.66.1",
-    "@types/expect": "^24.3.2",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.12",
     "cucumber-console-formatter": "^1.0.0",
