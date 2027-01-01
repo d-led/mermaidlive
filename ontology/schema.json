@@ -1,0 +1,25 @@
+{
+  "name": "mermaidlive",
+  "classes": {
+    "Counter": { "description": "A named persistent replicated counter" },
+    "Event": { "description": "A published event" },
+    "PeerLocator": { "description": "Discovers cluster peers" },
+    "Repository": { "description": "A git repository" },
+    "Service": { "description": "A long-running server process" },
+    "StateMachine": { "description": "An asynchronous state machine" }
+  },
+  "properties": {
+    "depends_on": {
+      "description": "Depends on another repository or module",
+      "range": "string"
+    },
+    "publishes": {
+      "description": "Publishes events of this kind",
+      "range": "string"
+    },
+    "runs_on": { "description": "Runs on this platform", "range": "string" },
+    "serves": { "description": "Serves this at a URL path", "range": "string" }
+  },
+  "rules": [],
+  "actions": {}
+}

@@ -1,0 +1,23 @@
+{"s": "mermaidlive", "p": "is_a", "o": "Repository", "at": "2027-01-01", "source": "README"}
+{"s": "mermaidlive", "p": "description", "o": "Live Mermaid diagram demo: a Go server renders a diagram in the browser and updates it live as an async state machine ticks. Deployed on fly.io.", "at": "2027-01-01", "source": "README"}
+{"s": "mermaidlive", "p": "known_as", "o": "github.com/d-led/mermaidlive", "at": "2027-01-01", "source": "README"}
+{"s": "Server", "p": "is_a", "o": "Service", "at": "2027-01-01", "source": "README"}
+{"s": "Server", "p": "description", "o": "Gin HTTP server: serves the UI, accepts commands, streams events.", "at": "2027-01-01", "source": "README"}
+{"s": "Server", "p": "serves", "o": "/ui/ from dist/ (embedded with -tags=embed, otherwise watched from disk)", "at": "2027-01-01", "source": "README"}
+{"s": "Server", "p": "serves", "o": "GET /machine/state, POST /commands/:command, GET /events (long-lived stream)", "at": "2027-01-01", "source": "README"}
+{"s": "AsyncFSM", "p": "is_a", "o": "StateMachine", "at": "2027-01-01", "source": "README"}
+{"s": "AsyncFSM", "p": "description", "o": "phony actor countdown machine: waiting -> working (10 ticks) -> waiting; abortable. Publishes WorkStarted, Tick, WorkDone, WorkAborted.", "at": "2027-01-01", "source": "README"}
+{"s": "VisitorTracker", "p": "is_a", "o": "Service", "at": "2027-01-01", "source": "README"}
+{"s": "VisitorTracker", "p": "description", "o": "Counts locally connected visitors; publishes VisitorsActive and internal VisitorJoined/VisitorLeft.", "at": "2027-01-01", "source": "README"}
+{"s": "Cluster", "p": "description", "o": "Polls peers every 5s, wires the ZmqMultiGcounter to the cluster, increments counters on visitor join/leave.", "at": "2027-01-01", "source": "README"}
+{"s": "Cluster", "p": "publishes", "o": "TotalVisitors, TotalClusterVisitorsActive, ReplicasActive", "at": "2027-01-01", "source": "README"}
+{"s": "PersistentClusterObserver", "p": "description", "o": "Records cluster messages and republishes them as ClusterMessage events once peer identities are known.", "at": "2027-01-01", "source": "README"}
+{"s": "ZmqMultiGcounter", "p": "is_a", "o": "Counter", "at": "2027-01-01", "source": "README"}
+{"s": "ZmqMultiGcounter", "p": "description", "o": "percounter counters: newconnections, started-connections, closed-connections.", "at": "2027-01-01", "source": "README"}
+{"s": "mermaidlive", "p": "depends_on", "o": "percounter", "at": "2027-01-01", "source": "README"}
+{"s": "mermaidlive", "p": "depends_on", "o": "zmqcluster", "at": "2027-01-01", "source": "README"}
+{"s": "FlyPeerLocator", "p": "is_a", "o": "PeerLocator", "at": "2027-01-01", "source": "README"}
+{"s": "FlyPeerLocator", "p": "description", "o": "Discovers peers via fly.io internal DNS (<app>.internal).", "at": "2027-01-01", "source": "README"}
+{"s": "TraefikPeerLocator", "p": "is_a", "o": "PeerLocator", "at": "2027-01-01", "source": "README"}
+{"s": "TraefikPeerLocator", "p": "description", "o": "Discovers peers via a Traefik services URL (docker-compose).", "at": "2027-01-01", "source": "README"}
+{"s": "mermaidlive", "p": "runs_on", "o": "fly.io (FLY_APP_NAME, FLY_PRIVATE_IP, FLY_MACHINE_ID, FLY_REGION)", "at": "2027-01-01", "source": "README"}
