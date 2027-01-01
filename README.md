@@ -52,7 +52,7 @@ go build --tags=embed ./cmd/mermaidlive
 One picture, grounded in the [`ontology/`](ontology/) model (`Service`, `StateMachine`, `Counter`, `PeerLocator`, `Event`). Every arrow is named after the route, event, or call it carries.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Browser["Browser tab (ui-src/index.ts)"]
         UI["Mermaid diagram<br/>clickable edges: start · abort"]
         UI2["Counters<br/>VisitorsActive · TotalVisitors<br/>TotalClusterVisitorsActive · ReplicasActive"]
@@ -66,14 +66,13 @@ flowchart LR
         Cluster["Cluster<br/>polls peers every 5s"]
         CounterListener["CounterListener<br/>percounter CountEvent → events"]
         Observer["PersistentClusterObserver<br/>records + labels cluster traffic"]
+        Locator["PeerLocator<br/>Fly: DNS app.internal · Traefik: services API"]
     end
 
     subgraph Mesh["Replica mesh (ZeroMQ)"]
         Counter["ZmqMultiGcounter (percounter)<br/>newconnections · started- · closed-connections<br/>one .gcounter JSON file per counter"]
-        Zmq["ZmqCluster (zmqcluster)<br/>ROUTER listens · DEALER dials peers"]
+        Zmq["ZmqCluster (zmqcluster)<br/>ROUTER listens tcp://:5000 · DEALER dials peers"]
     end
-
-    Locator["PeerLocator<br/>FlyPeerLocator: DNS <app>.internal<br/>TraefikPeerLocator: services API"]
 
     UI -- "click start / abort → POST /commands/:command<br/>+ Source-Replica-Id header" --> Server
     Server -- "start → StartWork() · abort → AbortWork()<br/>unknown → CommandRejected (400)" --> FSM
@@ -82,17 +81,14 @@ flowchart LR
     FSM -- "publishes WorkStarted · Tick(n) · WorkDone<br/>WorkAborted · WorkAbortRequested · RequestIgnored" --> PubSub
     VisitorTracker -- "VisitorsActive (local) → events<br/>VisitorJoined / VisitorLeft → internal-events" --> PubSub
     Cluster -- "subscribes internal-events<br/>VisitorJoined → Increment(newconnections<br/>+ started-connections) · VisitorLeft → Increment(closed)" --> Counter
-    Cluster -- "GetPeers() every 5s<br/>changed → UpdatePeers(tcp://[ip]:5000)<br/>+ ReplicasActive event" --> Locator
+    Locator -- "GetPeers() every 5s<br/>changed → UpdatePeers(tcp://[ip]:5000)" --> Cluster
     Counter -- "SetState → broadcast state on change<br/>OnNewPeerConnected → sendMyStateToPeer" --> Zmq
     Zmq -- "OnMessage(state) → MergeWith (per-peer max)<br/>OnMessageSent / OnNewPeerConnected" --> Counter
     CounterListener -- "OnNewCount → TotalVisitors<br/>TotalClusterVisitorsActive (started − closed)" --> PubSub
     Observer -- "AfterMessageSent / AfterMessageReceived<br/>labels peers, republishes as ClusterMessage" --> PubSub
     PubSub -- "GET /events stream: StartedListening · ConnectedToRegion<br/>Revision · LastSeenState · ReplicasActive · ConnectedToReplica<br/>+ live FSM / visitor / counter events" --> UI
-    PubSub -- "GET /cluster/events stream*: ClusterMessage events<br/>(seen_at · src · dst · msg)" --> UI2
-    PubSub -- "TotalVisitors · TotalClusterVisitorsActive<br/>ReplicasActive · ConnectedToReplica" --> UI
+    PubSub -- "GET /cluster/events stream*: ClusterMessage events<br/>(seen_at · src · dst · msg)<br/>+ TotalVisitors · TotalClusterVisitorsActive · ReplicasActive" --> UI2
     Server -. "on connect, first events:<br/>LastSeenState = CurrentState()<br/>(diagram correct before any tick)" .-> UI
-
-    Zmq -. "tcp://:5000 (ZMQ_PORT)" .-> Counter
 ```
 
 \* `GET /cluster/events` and the cluster page exist only when `MML_CLUSTER_OBSERVABILITY_ENABLED=true`.

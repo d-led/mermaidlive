@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "ontology-mermaidlive": {
+      "type": "stdio",
+      "command": "onto",
+      "args": ["mcp", "--dir", "ontology"]
+    }
+  }
+}
