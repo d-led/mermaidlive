@@ -43,20 +43,26 @@ AfterAll(() => {
   }
 });
 
+async function expectStateInProgress(page: any, state: string) {
+  const stateNode = page
+    .locator("g.node.statediagram-state", { hasText: state })
+    .first();
+  await slowExpect(stateNode).toHaveClass(/\binProgress\b/);
+}
+
 Given(
   "a system in state {string}",
   async function (this: ICustomWorld, state: string) {
     const page = this.page!;
     await page.goto(config.BASE_URL);
 
-    const stateNode = page.locator(`[id^="state-${state}-"]`);
-    await slowExpect(stateNode).toHaveClass(/\binProgress\b/);
+    await expectStateInProgress(page, state);
   },
 );
 
 When("the system {string} is requested", async function (command: string) {
   const page = this.page!;
-  await page.getByRole("link", { name: command }).click();
+  await page.locator("g.edgeLabel", { hasText: command }).first().click();
 });
 
 Then("work is completed", async function () {
@@ -68,9 +74,7 @@ Then("the request is ignored", async function () {
 });
 
 Then("the system is found in state {string}", async function (state: string) {
-  const page = this.page!;
-  const stateNode = page.locator(`[id^="state-${state}-"]`);
-  await slowExpect(stateNode).toHaveClass(/\binProgress\b/);
+  await expectStateInProgress(this.page!, state);
 });
 
 When("some work has progressed", async function () {

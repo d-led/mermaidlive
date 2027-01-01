@@ -183,7 +183,7 @@ async function reRenderGraph() {
   }
   lastInput = input;
   try {
-    let rendered = await mermaid.mermaidAPI.render("temporary-graph", input);
+    let rendered = await mermaid.render("temporary-graph", input);
     let graph = document.querySelector("#graph");
     if (graph) {
       graph.innerHTML = rendered.svg;

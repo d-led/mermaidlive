@@ -18,5 +18,5 @@ const config = {
   worldParameters: getWorldParams(),
 };
 
-config.format.push("@cucumber/pretty-formatter");
+config.format.push("pretty");
 export default config;

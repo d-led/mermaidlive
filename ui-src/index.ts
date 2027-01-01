@@ -148,9 +148,8 @@ function showServerRevision(text: string) {
 }
 
 function bindGraphClicks() {
-  $("span.edgeLabel").wrap('<a href="#/"></a>');
-  $("span.edgeLabel").on("click", function (e) {
-    postCommand($(this).text());
+  $("g.edgeLabel").on("click", function (e) {
+    postCommand($(this).text().trim());
   });
 }
 
@@ -265,7 +264,7 @@ async function reRenderGraph(selectedState, progress) {
     return;
   }
   document.lastInput = input;
-  let rendered = await mermaid.mermaidAPI.render("temporary-graph", input);
+  let rendered = await mermaid.render("temporary-graph", input);
   let graph = document.querySelector("#graph");
   if (graph) {
     graph.innerHTML = rendered.svg;
