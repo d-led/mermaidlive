@@ -195,3 +195,4 @@ reports/
 mermaidlive
 *.gcounter
 *.db
+_site

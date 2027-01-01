@@ -149,7 +149,9 @@ docker start mermaidlive-mermaidlive-2 mermaidlive-mermaidlive-3
 
 &darr;
 
+<!-- #region commentray:observing-replication-in-docker -->
 log:
+<!-- #endregion commentray:observing-replication-in-docker -->
 
 ```log
 mermaidlive-1 | Peers changed [] -> [172.19.0.4 172.19.0.5]
