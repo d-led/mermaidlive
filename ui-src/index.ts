@@ -148,9 +148,11 @@ function showServerRevision(text: string) {
 }
 
 function bindGraphClicks() {
-  $("g.edgeLabel").on("click", function (e) {
-    postCommand($(this).text().trim());
-  });
+  $("g.edgeLabel")
+    .addClass("clickable")
+    .on("click", function (e) {
+      postCommand($(this).text().trim());
+    });
 }
 
 async function sleep(seconds: number) {

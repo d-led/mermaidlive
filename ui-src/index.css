@@ -2,6 +2,10 @@
   font-family: "Courier New", Courier, monospace;
 }
 
+.clickable {
+  cursor: pointer;
+}
+
 /*
  https://stackoverflow.com/a/52463416/847349
  */
